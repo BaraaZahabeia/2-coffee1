@@ -617,23 +617,23 @@ function Home({ catalog, openProduct, ads, onOpenAd, selectedCat, onSelectCat, o
 
   const renderCard = (p: any, i: number, horizontal = false) => (
     <button key={p.id} onClick={() => openProduct(p)}
-      className={`${horizontal ? 'w-40 flex-none' : 'w-full'} rounded-[1.4rem] ${cardPromoEligible(p) ? 'bg-[#FFF5F2] ring-2 ring-[#C4482E]' : 'bg-white ring-1 ring-[#D5DEB4]'} p-2.5 text-right shadow-sm transition hover:-translate-y-1 anim-rise`}
+      className={`${horizontal ? 'w-44 flex-none' : 'w-full'} group relative overflow-hidden rounded-2xl bg-gradient-to-b from-white to-[#F7F9F2] p-3 text-right shadow-md ring-1 ring-[#D5DEB4]/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:ring-[#9BB06F] anim-rise`}
       style={{ animationDelay: `${i * 20}ms` }}>
-      <div className="relative">
-        <img src={p.image_url} alt={p.name_ar} loading="lazy" decoding="async" className="h-24 w-full rounded-[1rem] object-cover" />
-        {p.is_available === false && <span className="absolute top-1.5 left-1.5 rounded-full bg-[#26301C] px-2 py-0.5 text-[8.5px] font-black text-[#C9D3A8] shadow">نفذت الكمية</span>}
-        {cardPromoEligible(p) && <span className="absolute top-1.5 right-1.5 rounded-full bg-[#C4482E] px-2 py-0.5 text-[8.5px] font-black text-white shadow">خصم {promoDisc}%</span>}
-        {!cardPromoEligible(p) && hasOffer(p) && <span className="absolute top-1.5 right-1.5 rounded-full bg-[#C4482E] px-2 py-0.5 text-[8.5px] font-black text-white shadow">عرض</span>}
+      <div className="relative overflow-hidden rounded-xl">
+        <img src={p.image_url} alt={p.name_ar} loading="lazy" decoding="async" className="h-28 w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        {p.is_available === false && <span className="absolute top-2 left-2 rounded-full bg-[#26301C]/90 px-2.5 py-0.5 text-[9px] font-black text-[#C9D3A8] shadow">نفذت الكمية</span>}
+        {cardPromoEligible(p) && <span className="absolute top-2 right-2 rounded-full bg-gradient-to-r from-[#C4482E] to-[#E06A4A] px-2.5 py-0.5 text-[9px] font-black text-white shadow-lg">خصم {promoDisc}%</span>}
+        {!cardPromoEligible(p) && hasOffer(p) && <span className="absolute top-2 right-2 rounded-full bg-gradient-to-r from-[#C4482E] to-[#E06A4A] px-2.5 py-0.5 text-[9px] font-black text-white shadow-lg">عرض</span>}
       </div>
-      <h3 className="mt-1.5 truncate text-[13px] font-extrabold text-[#26301C]">{p.name_ar}</h3>
-      <p className="truncate text-[9.5px] font-semibold uppercase tracking-wide text-[#94826A]">{p.name_en}</p>
-      <div className="mt-1 flex items-center justify-between">
-        <span className="text-[13px] font-black text-[#26301C]">
+      <h3 className="mt-2.5 truncate text-[14px] font-extrabold text-[#26301C]">{p.name_ar}</h3>
+      <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-[#94826A]">{p.name_en}</p>
+      <div className="mt-2 flex items-center justify-between">
+        <span className="text-[14px] font-black text-[#26301C]">
           {cardPromoEligible(p)
-            ? <><span className="text-[11px] text-neutral-400 line-through">{eur(effPrice(p), cur)}</span> <span className="text-[#C4482E]">{eur(cardPromoPrice(p), cur)}</span></>
+            ? <><span className="text-[11px] text-neutral-400 line-through">{eur(effPrice(p), cur)}</span> <span className="bg-gradient-to-r from-[#C4482E] to-[#E06A4A] bg-clip-text text-transparent">{eur(cardPromoPrice(p), cur)}</span></>
             : hasOffer(p) ? <><span className="text-neutral-400 line-through">{eur(p.price_cents, cur)}</span> {eur(effPrice(p), cur)}</> : eur(p.price_cents, cur)}
         </span>
-        <span className="grid size-7 place-items-center rounded-full bg-[#C9D3A8] text-[#26301C]"><Icon name="plus" size={13} strokeWidth={3} /></span>
+        <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-[#C9D3A8] to-[#9BB06F] text-[#26301C] shadow transition group-hover:scale-110"><Icon name="plus" size={14} strokeWidth={3} /></span>
       </div>
     </button>
   );
