@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  --color-white: #FFFFFF;
+  --color-black-deep: #0A0A0A;
+  --color-warm-brown: #6F4E37;
+  --color-light-brown: #C8A27A;
+  --color-cream-beige: #F5EFE6;
+  --color-soft-gray: #E8E8E8;
+
+  --font-arabic: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-button: 16px;
+  --radius-input: 12px;
+
+  --shadow-soft: 0 2px 8px rgba(10, 10, 10, 0.04), 0 1px 3px rgba(10, 10, 10, 0.06);
+  --shadow-medium: 0 8px 24px rgba(10, 10, 10, 0.06), 0 4px 12px rgba(10, 10, 10, 0.04);
+  --shadow-card: 0 4px 16px rgba(10, 10, 10, 0.05), 0 2px 8px rgba(10, 10, 10, 0.03);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    direction: rtl;
+  }
+
+  body {
+    @apply bg-white text-black-deep antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  * {
+    @apply border-soft-gray;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-warm-brown ring-offset-2;
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply max-w-screen-xl mx-auto px-4 pb-24;
+  }
+
+  .btn-primary {
+    @apply bg-warm-brown text-white px-6 py-3 rounded-[var(--radius-button)]
+           font-medium transition-all duration-200
+           hover:bg-warm-brown/90 active:scale-[0.98]
+           shadow-[0_4px_16px_rgba(111,78,55,0.3)]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-cream-beige text-black-deep px-6 py-3 rounded-[var(--radius-button)]
+           font-medium transition-all duration-200
+           hover:bg-cream-beige/80 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-warm-brown px-4 py-2 rounded-[var(--radius-button)]
+           font-medium transition-all duration-200
+           hover:bg-warm-brown/10 active:scale-[0.98];
+  }
+
+  .card-product {
+    @apply bg-white rounded-[var(--radius-card)] shadow-card
+           overflow-hidden transition-all duration-300
+           hover:shadow-medium hover:-translate-y-1;
+  }
+
+  .card-category {
+    @apply bg-cream-beige text-black-deep px-5 py-2.5 rounded-full
+           font-medium text-sm whitespace-nowrap transition-all duration-200
+           hover:bg-warm-brown hover:text-white;
+  }
+
+  .card-category-active {
+    @apply bg-warm-brown text-white shadow-[0_4px_16px_rgba(111,78,55,0.3)];
+  }
+
+  .input-search {
+    @apply w-full bg-cream-beige border-0 rounded-[var(--radius-input)]
+           px-4 py-3 text-black-deep placeholder:text-black-deep/40
+           focus:ring-2 focus:ring-warm-brown/30 transition-all duration-200;
+  }
+
+  .badge-status {
+    @apply px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-preparing {
+    @apply bg-light-brown/20 text-warm-brown;
+  }
+
+  .badge-ready {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .badge-completed {
+    @apply bg-gray-100 text-gray-600;
+  }
+
+  .badge-cancelled {
+    @apply bg-red-100 text-red-600;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  .animate-steam {
+    animation: steam 3s ease-in-out infinite;
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes steam {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+    50% { transform: translateY(-15px) scale(1.1); opacity: 0.3; }
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}

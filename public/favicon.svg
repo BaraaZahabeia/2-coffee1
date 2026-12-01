@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="brownGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6F4E37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#C8A27A;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Coffee cup -->
+  <path d="M25 35 L25 75 Q25 85 35 85 L65 85 Q75 85 75 75 L75 35 Z" fill="url(#brownGradient)" stroke="#6F4E37" stroke-width="2"/>
+  <!-- Cup handle -->
+  <path d="M75 45 Q85 45 85 55 Q85 65 75 65" fill="none" stroke="url(#brownGradient)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Steam -->
+  <path d="M40 35 Q40 25 50 20 Q60 15 60 10" fill="none" stroke="#C8A27A" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M50 35 Q50 25 60 20 Q70 15 70 10" fill="none" stroke="#C8A27A" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M60 35 Q60 25 70 20 Q80 15 80 10" fill="none" stroke="#C8A27A" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <!-- Number 2 -->
+  <text x="50" y="62" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="white" text-anchor="middle" opacity="0.9">2</text>
+</svg>
